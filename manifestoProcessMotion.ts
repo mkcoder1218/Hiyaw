@@ -5,12 +5,6 @@ type GsapLike = {
   to: (targets: any, vars: Record<string, unknown>) => any;
 };
 
-declare global {
-  interface Window {
-    gsap?: GsapLike;
-  }
-}
-
 const waitForGsap = (callback: (gsap: GsapLike) => void, attempt = 0) => {
   const gsap = window.gsap;
   if (gsap) {

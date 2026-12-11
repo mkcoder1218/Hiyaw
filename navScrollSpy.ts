@@ -3,12 +3,6 @@ type GsapLike = {
   set: (targets: any, vars: Record<string, unknown>) => any;
 };
 
-declare global {
-  interface Window {
-    gsap?: GsapLike;
-  }
-}
-
 const sectionIds = ['work', 'services', 'about', 'insights', 'contact'] as const;
 
 const ensureContactNav = () => {

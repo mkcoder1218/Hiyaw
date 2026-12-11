@@ -1,5 +1,8 @@
+'use client';
+
 import React, { useEffect, useMemo, useState } from 'react';
 import { TEAM } from './constants';
+import { serviceCatalog, company } from './lib/site-content';
 
 type ProcessStage = {
   number: string;
@@ -17,14 +20,6 @@ const collaborationNodes = [
   { label: 'Engineering Teams', className: 'node-engineering' },
 ];
 
-const services = [
-  ['01', 'Product & Strategy', 'Product definition, technical planning, system requirements, architecture.'],
-  ['02', 'Product Design', 'UX research, interface systems, design systems, and prototyping.'],
-  ['03', 'Software Engineering', 'Web apps, mobile apps, backend systems, APIs, and realtime products.'],
-  ['04', 'Business Systems', 'ERP, internal platforms, workflow automation, and operations software.'],
-  ['05', 'AI & Automation', 'AI-powered features, intelligent workflows, automation, and applied data.'],
-  ['06', 'Cloud & Infrastructure', 'Deployment, containers, CI/CD, monitoring, and scalable infrastructure.'],
-] as const;
 
 const principles = [
   {
@@ -191,6 +186,21 @@ function App() {
 
   useEffect(() => {
     const revealables = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reducedMotion && 'IntersectionObserver' in window) {
+      revealables.forEach((element) => {
+        if (element.getBoundingClientRect().top >= window.innerHeight) {
+          element.classList.add('hyaw-reveal-pending');
+        } else {
+          element.classList.add('is-visible');
+        }
+      });
+    }
+    if (!('IntersectionObserver' in window)) return;
+    let cancelled = false;
+    import('./client-motion').then(({ initClientMotion }) => {
+      if (!cancelled) initClientMotion();
+    }).catch((error) => console.error('Hyaw motion initialization failed', error));
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -201,7 +211,7 @@ function App() {
     );
 
     revealables.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+    return () => { cancelled = true; observer.disconnect(); };
   }, []);
 
   const currentStage = processStages[activeStage];
@@ -242,10 +252,10 @@ function App() {
         <section className="hero section-pad" aria-labelledby="hero-heading">
           <div className="hero-grid hero-background-mark">
             <div className="hero-copy" data-reveal>
-              <div className="eyebrow">Design · Product · Engineering</div>
-              <h1 id="hero-heading">We build technology that moves businesses forward.</h1>
+              <div className="eyebrow">Technology · Digital Growth · Addis Ababa</div>
+              <h1 id="hero-heading">Get discovered. Grow. Build better.</h1>
               <p>
-                Hyaw Technologies designs and engineers digital products, platforms and systems — from the first idea to production and scale.
+                Hyaw Technologies is a technology and digital growth company in Addis Ababa, Ethiopia. We help businesses improve search and AI visibility, build software and automate operations.
               </p>
               <div className="hero-actions">
                 <a className="button button--primary" href="#contact">Start a project <Arrow /></a>
@@ -355,15 +365,15 @@ function App() {
           <div className="services-grid">
             <div className="services-intro" data-reveal>
               <div className="eyebrow">Capabilities</div>
-              <h2 id="services-heading">From idea<br />to infrastructure.</h2>
-              <p>We work across the complete digital product lifecycle — from defining the problem to keeping the system healthy in production.</p>
+              <h2 id="services-heading">From visibility<br />to infrastructure.</h2>
+              <p>Explore our four core services: digital visibility and growth, software development, business automation and AI, and managed technology.</p>
             </div>
             <div className="services-list" data-reveal>
-              {services.map(([number, title, description]) => (
-                <div className="service-row" key={number}>
-                  <span>{number}</span>
-                  <strong>{title}</strong>
-                  <p>{description}</p>
+              {serviceCatalog.map((service, index) => (
+                <div className="service-row" key={service.slug}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <strong><a href={`/services/${service.slug}/`}>{service.name}</a></strong>
+                  <p>{service.summary} <a className="hyaw-service-link" href={`/services/${service.slug}/`}>Explore service <Arrow /></a></p>
                 </div>
               ))}
             </div>
@@ -467,7 +477,7 @@ function App() {
             <div className="founders-title">
               <div className="eyebrow">Built by builders</div>
               <h2>SMALL TEAM.</h2>
-              <p>Hyaw is product-focused, close to the work, and serious about what ships.</p>
+              <p>Hyaw is an Ethiopian technology and digital growth company based in Addis Ababa, focused on measurable visibility, reliable software and practical business automation.</p>
             </div>
 
             <article className="founder founder--biruk">
@@ -537,7 +547,7 @@ function App() {
           <a href="#insights">Insights</a>
           <a href="#contact">Contact</a>
         </div>
-        <p>Designed & engineered by Hyaw.</p>
+        <div className="hyaw-footer-company"><p>Hyaw Technologies · Addis Ababa, Ethiopia</p><a href={`mailto:${company.email}`}>{company.email}</a><a href={`tel:${company.phone}`}>+251 962 459 693</a><a href="/services/">All services</a><a href="/about/">About Hyaw</a><a href="/faq/">FAQs</a></div>
       </footer>
     </div>
   );

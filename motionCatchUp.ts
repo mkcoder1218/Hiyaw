@@ -8,12 +8,6 @@ type GsapLike = {
   getTweensOf?: (targets: any) => any[];
 };
 
-declare global {
-  interface Window {
-    gsap?: GsapLike;
-  }
-}
-
 let installed = false;
 
 // Keep the site a little quicker without changing speed while the user scrolls.

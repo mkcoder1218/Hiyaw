@@ -74,8 +74,12 @@ h1, h2, h3, p { margin-top: 0; }
 h1, h2, h3 { letter-spacing: -0.055em; }
 p { color: var(--ink-soft); line-height: 1.65; }
 
-[data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
-[data-reveal].is-visible { opacity: 1; transform: none; }
+[data-reveal] { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1), filter .7s ease; }
+[data-reveal].hyaw-reveal-pending:not(.is-visible) { opacity: 0; transform: translateY(18px); filter: blur(8px); }
+[data-reveal].is-visible { opacity: 1; transform: none; filter: none; }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal].hyaw-reveal-pending:not(.is-visible) { opacity: 1; transform: none; filter: none; }
+}
 
 .hero { min-height: 690px; display: grid; align-items: center; background: linear-gradient(180deg, #f5f2eb 0%, #efebe1 100%); }
 .hero-grid { display: grid; grid-template-columns: 1.03fr .97fr; gap: 48px; align-items: center; min-height: 520px; position: relative; }

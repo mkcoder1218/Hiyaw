@@ -8,12 +8,6 @@ type GsapInstance = {
   };
 };
 
-declare global {
-  interface Window {
-    gsap?: GsapInstance;
-  }
-}
-
 const splitHeadlineIntoSand = (headline: HTMLElement) => {
   if (headline.dataset.sandSplit === 'true') return;
 
@@ -175,8 +169,8 @@ const waitForHero = (attempt = 0) => {
       },
       '-=0.12',
     )
-    .fromTo(copy, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.52 }, '-=0.55')
-    .fromTo(actions, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.46, stagger: 0.08 }, '-=0.32')
+    .fromTo(copy, { opacity: 0, y: 16, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.65 }, '-=0.55')
+    .fromTo(actions, { opacity: 0, y: 14, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.55, stagger: 0.08 }, '-=0.32')
     .fromTo(
       codeCanvas,
       { opacity: 0, x: -36, y: -12, rotation: -2.2, scale: 0.96 },

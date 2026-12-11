@@ -5,12 +5,6 @@ type GsapInstance = {
   fromTo: (targets: any, fromVars: Record<string, unknown>, toVars: Record<string, unknown>) => any;
 };
 
-declare global {
-  interface Window {
-    gsap?: GsapInstance;
-  }
-}
-
 const revealDataElements = (root: Element) => {
   if (root instanceof HTMLElement && root.matches('[data-reveal]')) {
     root.classList.add('is-visible');
@@ -75,9 +69,9 @@ const prepareServices = (section: HTMLElement, gsap: GsapInstance) => {
   const orbitCards = Array.from(section.querySelectorAll<HTMLElement>('.orbit-card'));
 
   gsap.set(eyebrow, { opacity: 0, y: 12 });
-  gsap.set(title, { opacity: 0, y: 56, clipPath: 'inset(0 0 100% 0)' });
-  gsap.set(description, { opacity: 0, y: 26 });
-  gsap.set(rows, { opacity: 0, y: 34 });
+  gsap.set(title, { opacity: 0, y: 56, filter: 'blur(8px)', clipPath: 'inset(0 0 100% 0)' });
+  gsap.set(description, { opacity: 0, y: 26, filter: 'blur(6px)' });
+  gsap.set(rows, { opacity: 0, y: 34, filter: 'blur(8px)' });
   gsap.set(orbit, { '--orbit-line-scale': 0 } as any);
   gsap.set(orbitCards, { opacity: 0, scale: 0.72, y: 24 });
 
@@ -173,9 +167,9 @@ const animateServices = (section: HTMLElement, gsap: GsapInstance) => {
 
   timeline
     .to(eyebrow, { opacity: 1, y: 0, duration: 0.4 })
-    .to(title, { opacity: 1, y: 0, clipPath: 'inset(0 0 0% 0)', duration: 0.82, ease: 'expo.out' }, '-=0.12')
-    .to(description, { opacity: 1, y: 0, duration: 0.56 }, '-=0.4')
-    .to(rows, { opacity: 1, y: 0, duration: 0.56, stagger: 0.105 }, '-=0.22');
+    .to(title, { opacity: 1, y: 0, filter: 'blur(0px)', clipPath: 'inset(0 0 0% 0)', duration: 0.82, ease: 'expo.out' }, '-=0.12')
+    .to(description, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.56 }, '-=0.4')
+    .to(rows, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.65, stagger: 0.105 }, '-=0.22');
 
   rows.forEach((row, rowIndex) => {
     const number = row.querySelector<HTMLElement>('span');

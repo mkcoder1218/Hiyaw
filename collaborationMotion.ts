@@ -5,12 +5,6 @@ type GsapInstance = {
   fromTo: (targets: any, fromVars: Record<string, unknown>, toVars: Record<string, unknown>) => any;
 };
 
-declare global {
-  interface Window {
-    gsap?: GsapInstance;
-  }
-}
-
 type Point = { x: number; y: number };
 
 const getCenterPoint = (element: Element, containerRect: DOMRect): Point => {

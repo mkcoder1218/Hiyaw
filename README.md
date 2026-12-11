@@ -1,20 +1,24 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Hyaw Technologies
 
-# Run and deploy your AI Studio app
+Next.js App Router website for Hyaw Technologies. The existing React portfolio and GSAP scenes are retained; dedicated service, about and FAQ pages are statically prerendered by Next.js.
 
-This contains everything you need to run your app locally.
+## Local development
 
-View your app in AI Studio: https://ai.studio/apps/drive/1qaREnSiE9a2otqQbpzOeAeobCsugcBEG
+Use Node.js 20.9 or newer.
 
-## Run Locally
+```bash
+npm install
+npm run dev
+```
 
-**Prerequisites:**  Node.js
+## Verification
 
+```bash
+npm run typecheck
+npm run build
+npm run start
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Visit the homepage, /services/, all four service pages, /about/, /faq/, /robots.txt and /sitemap.xml. Verify source HTML, metadata, structured data, animation and reduced motion on desktop and mobile. The canonical origin is https://hyaw.tech; ensure the alternate www host redirects to it in the deployment configuration.
+
+The former Vite init script and obfuscated Tailwind configuration code are not used. Review prior deployment logs and rotate any exposed credentials if needed. No Gemini API key is embedded in client bundles.
