@@ -50,3 +50,6 @@
 .hyaw-guide section p { margin-bottom:18px; }
 .hyaw-guide-checklist { background:#fffdf8; border:1px solid #c9d3cf; border-radius:12px; padding:26px; }
 @media (prefers-reduced-motion:no-preference) { .hyaw-guide > .hyaw-content-intro { animation:hyaw-focus-in .75s cubic-bezier(.2,.7,.2,1) both; } }
+
+.hyaw-contact-links { display: flex; flex-wrap: wrap; gap: 10px 20px; overflow-wrap: anywhere; }
+.hyaw-footer-company a, .hyaw-content-footer a { overflow-wrap: anywhere; min-width: 0; }

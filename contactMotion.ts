@@ -1,3 +1,5 @@
+import { company } from './lib/site-content';
+
 const splitContactTitle = (element: HTMLElement) => {
   if (element.dataset.contactSandSplit === 'true') return;
 
@@ -71,7 +73,7 @@ const enhanceContact = (section: HTMLElement) => {
       option.classList.add('is-selected');
       if (button) {
         const subject = encodeURIComponent(`Hyaw inquiry · ${label}`);
-        button.href = `mailto:hello@hyaw.tech?subject=${subject}`;
+        button.href = `mailto:${company.email}?subject=${subject}`;
       }
     });
     options.appendChild(option);
@@ -85,7 +87,7 @@ const enhanceContact = (section: HTMLElement) => {
 
   if (button) {
     button.classList.add('contact-email');
-    button.href = 'mailto:hello@hyaw.tech?subject=Hyaw%20inquiry%20%C2%B7%20New%20product';
+    button.href = `mailto:${company.email}?subject=Hyaw%20inquiry%20%C2%B7%20New%20product`;
     button.setAttribute('aria-label', 'Email Hyaw');
     setButtonText(button, 'Email us');
     button.parentNode?.insertBefore(actions, button);
@@ -94,22 +96,12 @@ const enhanceContact = (section: HTMLElement) => {
 
   const call = document.createElement('a');
   call.className = 'button button--quiet contact-call';
-  call.href = 'tel:+251962459693';
-  call.setAttribute('aria-label', 'Call Hyaw at +251 962 459 693');
-  call.innerHTML = '<span>Call +251 962 459 693</span><span aria-hidden="true">↗</span>';
+  call.href = `tel:${company.phone}`;
+  call.setAttribute('aria-label', `Call Hyaw at ${company.phones[0].display}`);
+  call.innerHTML = `<span>Call ${company.phones[0].display}</span><span aria-hidden="true">↗</span>`;
   actions.appendChild(call);
 
   if (!actions.parentElement) copy.appendChild(actions);
-
-  const direct = document.createElement('div');
-  direct.className = 'contact-direct';
-  direct.innerHTML = `
-    <div><small>Email</small><a href="mailto:hello@hyaw.tech">hello@hyaw.tech</a></div>
-    <div><small>Call</small><a href="tel:+251962459693">+251 962 459 693</a></div>
-    <div><small>Base</small><strong>Addis Ababa, Ethiopia</strong></div>
-    <div><small>Best fit</small><strong>Products · Systems · Platforms</strong></div>
-  `;
-  copy.appendChild(direct);
 
   const core = document.createElement('div');
   core.className = 'contact-signal-core';

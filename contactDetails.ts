@@ -1,5 +1,7 @@
-const PHONE_E164 = '+251962459693';
-const PHONE_DISPLAY = '+251 962 459 693';
+import { company } from './lib/site-content';
+
+const PHONE_E164 = company.phone;
+const PHONE_DISPLAY = company.phones[0].display;
 
 let installed = false;
 let observer: MutationObserver | null = null;
@@ -27,16 +29,6 @@ const applyContactDetails = () => {
   if (label && label.textContent !== targetLabel) {
     label.textContent = targetLabel;
   }
-
-  section.querySelectorAll<HTMLAnchorElement>('a[href^="tel:"]').forEach((anchor) => {
-    if (anchor.getAttribute('href') !== targetHref) {
-      anchor.setAttribute('href', targetHref);
-    }
-
-    if (!anchor.classList.contains('contact-call') && anchor.textContent !== PHONE_DISPLAY) {
-      anchor.textContent = PHONE_DISPLAY;
-    }
-  });
 
   return true;
 };

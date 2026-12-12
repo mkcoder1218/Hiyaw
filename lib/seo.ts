@@ -15,8 +15,8 @@ export const organization = {
   url: company.url + '/',
   logo: company.url + '/branding/hyaw-mark.png',
   description: company.description,
-  email: company.email,
-  telephone: company.phone,
+  email: company.emails,
+  telephone: company.phones.map(phone => phone.number),
   address: { '@type': 'PostalAddress', addressLocality: 'Addis Ababa', addressCountry: 'ET' },
   areaServed: { '@type': 'Country', name: 'Ethiopia' },
 };

@@ -527,7 +527,13 @@ function App() {
               <div className="eyebrow">Start a conversation</div>
               <h2 id="contact-heading">Have something ambitious in mind?</h2>
               <p>Tell us what you’re trying to build, fix or rethink.</p>
-              <a className="button button--primary" href="mailto:hello@hyaw.tech">Start a conversation <Arrow /></a>
+              <a className="button button--primary" href={`mailto:${company.email}`}>Start a conversation <Arrow /></a>
+              <div className="contact-direct">
+                <div><small>Email</small>{company.emails.map(email => <a key={email} href={`mailto:${email}`}>{email}</a>)}</div>
+                <div><small>Call</small>{company.phones.map(phone => <a key={phone.number} href={`tel:${phone.number}`}>{phone.display}</a>)}</div>
+                <div><small>Base</small><strong>{company.location}</strong></div>
+                <div><small>Best fit</small><strong>Products · Systems · Platforms</strong></div>
+              </div>
             </div>
             <div className="contact-particles" aria-hidden="true" data-reveal>
               {Array.from({ length: 24 }).map((_, index) => <span key={index} style={{ '--i': index } as React.CSSProperties} />)}
@@ -545,7 +551,7 @@ function App() {
           <a href="#insights">Insights</a>
           <a href="#contact">Contact</a>
         </div>
-        <div className="hyaw-footer-company"><p>Hyaw Technologies · Addis Ababa, Ethiopia</p><a href={`mailto:${company.email}`}>{company.email}</a><a href={`tel:${company.phone}`}>+251 962 459 693</a><a href="/services/">All services</a><a href="/industries/">Industries</a><a href="/insights/">Knowledge center</a><a href="/about/">About Hyaw</a><a href="/faq/">FAQs</a></div>
+        <div className="hyaw-footer-company"><p>Hyaw Technologies · Addis Ababa, Ethiopia</p>{company.emails.map(email => <a key={email} href={`mailto:${email}`}>{email}</a>)}{company.phones.map(phone => <a key={phone.number} href={`tel:${phone.number}`}>{phone.display}</a>)}<a href="/services/">All services</a><a href="/industries/">Industries</a><a href="/insights/">Knowledge center</a><a href="/about/">About Hyaw</a><a href="/faq/">FAQs</a></div>
       </footer>
     </div>
   );

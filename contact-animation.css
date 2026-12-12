@@ -338,3 +338,7 @@
     filter: none !important;
   }
 }
+
+/* Keep each contact link distinct and allow long addresses to wrap. */
+.contact-direct a { display: block; overflow-wrap: anywhere; }
+.contact-direct a + a { margin-top: 6px; }

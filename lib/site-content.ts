@@ -1,9 +1,18 @@
+const emails = ['hello@hyaw.tech', 'hyawtechnologies@gmail.com'] as const;
+const phones = [
+  { number: '+251934971297', display: '+251 934 971 297' },
+  { number: '+251962459693', display: '+251 962 459 693' },
+  { number: '+251933894492', display: '+251 933 894 492' },
+] as const;
+
 export const company = {
   name: 'Hyaw Technologies',
   brand: 'Hyaw',
   url: 'https://www.hyaw.tech',
-  email: 'hello@hyaw.tech',
-  phone: '+251962459693',
+  email: emails[0],
+  phone: phones[0].number,
+  emails,
+  phones,
   location: 'Addis Ababa, Ethiopia',
   description: 'Hyaw Technologies is a technology and digital growth company based in Addis Ababa, Ethiopia, offering SEO, GEO, AEO, software development, business automation and managed technology services.',
 } as const;
@@ -91,6 +100,6 @@ export const generalFaq = [
   ['What is Hyaw Technologies?', company.description],
   ['Where is Hyaw based?', 'Hyaw is based in Addis Ababa, Ethiopia. Contact the team to discuss local and remote project requirements.'],
   ['What services does Hyaw offer?', 'Digital Visibility & Growth (SEO, GEO and AEO), Software Development, Business Automation & AI, and Managed Technology Services.'],
-  ['How can I contact Hyaw?', 'Email hello@hyaw.tech or call +251 962 459 693 to discuss your requirements.'],
+  ['How can I contact Hyaw?', `Email ${company.emails.join(' or ')} or call ${company.phones.map(phone => phone.display).join(', ')} to discuss your requirements.`],
   ['Can Hyaw guarantee SEO rankings or AI mentions?', 'No. Hyaw improves discoverability and measures results, but independent search and AI platforms control their rankings and answers.'],
 ] as const;
