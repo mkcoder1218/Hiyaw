@@ -1,4 +1,4 @@
-const emails = ['hello@hyaw.tech', 'hyawtechnologies@gmail.com'] as const;
+const emails = ['hyawtechnologies@gmail.com'] as const;
 const phones = [
   { number: '+251934971297', display: '+251 934 971 297' },
   { number: '+251962459693', display: '+251 962 459 693' },
