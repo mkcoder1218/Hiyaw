@@ -223,6 +223,7 @@ function App() {
         <nav className="desktop-nav" aria-label="Primary navigation">
           <a href="#work">Work</a>
           <a href="#services">Services</a>
+          <a href="/industries/">Industries</a>
           <a href="#about">About</a>
           <a href="#insights">Insights</a>
         </nav>
@@ -242,6 +243,7 @@ function App() {
         <div className={`mobile-menu ${menuOpen ? 'mobile-menu--open' : ''}`}>
           <a href="#work" onClick={() => setMenuOpen(false)}>Work</a>
           <a href="#services" onClick={() => setMenuOpen(false)}>Services</a>
+          <a href="/industries/" onClick={() => setMenuOpen(false)}>Industries</a>
           <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
           <a href="#insights" onClick={() => setMenuOpen(false)}>Insights</a>
           <a href="#contact" onClick={() => setMenuOpen(false)}>Start a project</a>
@@ -547,7 +549,7 @@ function App() {
           <a href="#insights">Insights</a>
           <a href="#contact">Contact</a>
         </div>
-        <div className="hyaw-footer-company"><p>Hyaw Technologies · Addis Ababa, Ethiopia</p><a href={`mailto:${company.email}`}>{company.email}</a><a href={`tel:${company.phone}`}>+251 962 459 693</a><a href="/services/">All services</a><a href="/about/">About Hyaw</a><a href="/faq/">FAQs</a></div>
+        <div className="hyaw-footer-company"><p>Hyaw Technologies · Addis Ababa, Ethiopia</p><a href={`mailto:${company.email}`}>{company.email}</a><a href={`tel:${company.phone}`}>+251 962 459 693</a><a href="/services/">All services</a><a href="/industries/">Industries</a><a href="/about/">About Hyaw</a><a href="/faq/">FAQs</a></div>
       </footer>
     </div>
   );

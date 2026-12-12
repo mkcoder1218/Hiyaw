@@ -26,3 +26,6 @@
   @keyframes hyaw-focus-in { from { filter: blur(7px); transform: translateY(12px); opacity: .45; } to { filter: none; transform: none; opacity: 1; } }
 }
 @media (max-width: 650px) { .hyaw-content-grid { grid-template-columns: 1fr; } .hyaw-content-header nav { gap: 12px; } }
+
+.hyaw-breadcrumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 24px; font-size: 13px; }
+.hyaw-breadcrumbs a { text-decoration: underline; text-underline-offset: 3px; }
