@@ -1,0 +1,44 @@
+name: IndexNow after production deployment
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: hyaw-production-indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'deployment_status' &&
+      github.event.deployment_status.state == 'success' &&
+      (github.event.deployment.environment == 'Production' || github.event.deployment.production_environment == true) &&
+      (github.event.deployment.ref == 'main' || github.event.deployment.ref == 'refs/heads/main' || github.event.deployment.ref == github.event.deployment.sha))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out deployed revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.deployment.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+
+      - name: Validate and submit production URLs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --check scripts/indexnow.mjs
+          node --check scripts/indexnow-ci.mjs
+          node scripts/indexnow-ci.mjs

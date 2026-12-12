@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
 
 const origin = 'https://www.hyaw.tech';
 const host = new URL(origin).hostname;
@@ -18,7 +19,7 @@ function normalize(value) {
   return url.href;
 }
 
-async function sitemapUrls() {
+export async function sitemapUrls() {
   const response = await request(`${origin}/sitemap.xml`, { redirect: 'error' });
   if (!response.ok) throw new Error(`Sitemap returned HTTP ${response.status}`);
   const xml = await response.text();
@@ -38,18 +39,28 @@ async function main() {
       selected.some(arg => arg.startsWith('--') && arg !== '--all')) {
     throw new Error('Usage: npm run indexnow -- --all [--dry-run] OR npm run indexnow -- /changed-page/ [more paths]');
   }
-  const localKey = (await readFile(new URL(`../public/${key}.txt`, import.meta.url), 'utf8')).trim();
-  if (localKey !== key) throw new Error('Local key file mismatch');
-  const keyResponse = await request(keyLocation, { redirect: 'error' });
-  if (!keyResponse.ok || (await keyResponse.text()).trim() !== key) {
-    throw new Error('Production key file is not accessible or does not match. Deploy the key first.');
-  }
+  await verifyKey();
   const urls = [...new Set(selected[0] === '--all' ? await sitemapUrls() : selected.map(normalize))];
   if (urls.length > 10000) throw new Error('IndexNow accepts at most 10,000 URLs per request');
   if (dryRun) {
     console.log(`Validated ${urls.length} URLs (not submitted):\n${urls.join('\n')}`);
     return;
   }
+  await submitUrls(urls);
+}
+
+export async function verifyKey() {
+  const localKey = (await readFile(new URL(`../public/${key}.txt`, import.meta.url), 'utf8')).trim();
+  if (localKey !== key) throw new Error('Local key file mismatch');
+  const keyResponse = await request(keyLocation, { redirect: 'error' });
+  if (!keyResponse.ok || (await keyResponse.text()).trim() !== key) {
+    throw new Error('Production key file is not accessible or does not match. Deploy the key first.');
+  }
+}
+
+export async function submitUrls(values) {
+  const urls = [...new Set(values.map(normalize))];
+  if (!urls.length || urls.length > 10000) throw new Error('Expected 1–10,000 URLs');
   const response = await request(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
@@ -62,4 +73,6 @@ async function main() {
   console.log(`IndexNow accepted ${urls.length} URL notifications (HTTP ${response.status}). This does not confirm indexing.`);
 }
 
-main().catch(error => { console.error(error.message); process.exitCode = 1; });
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch(error => { console.error(error.message); process.exitCode = 1; });
+}
