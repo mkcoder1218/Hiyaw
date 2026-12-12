@@ -53,3 +53,24 @@
 
 .hyaw-contact-links { display: flex; flex-wrap: wrap; gap: 10px 20px; overflow-wrap: anywhere; }
 .hyaw-footer-company a, .hyaw-content-footer a { overflow-wrap: anywhere; min-width: 0; }
+
+/* Digital visibility service hub */
+.hyaw-visibility-actions { display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; margin-top:24px; }
+.hyaw-content-main .hyaw-visibility-primary { display:inline-flex; align-items:center; justify-content:center; background:#113a2f; color:#fffdf8; padding:13px 20px; border-radius:8px; font-size:14px; font-weight:700; text-decoration:none; transition:background .2s ease; }
+.hyaw-content-main .hyaw-visibility-primary:hover { background:#087b63; }
+.hyaw-content-main .hyaw-visibility-primary:focus-visible { outline:3px solid #087b63; outline-offset:4px; }
+.hyaw-visibility-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.hyaw-visibility-method { display:flex; flex-direction:column; }
+.hyaw-visibility-label { color:#087b63; font-size:13px; font-weight:800; letter-spacing:.09em; margin-bottom:16px; }
+.hyaw-visibility-example { margin-top:auto; padding-top:16px; border-top:1px solid #c9d3cf; }
+.hyaw-visibility-example small { color:#52645c; font-size:12px; }
+.hyaw-content-main .hyaw-visibility-example p { margin:6px 0 0; font-size:14px; line-height:1.5; }
+.hyaw-visibility-process { list-style:none; padding:0; margin:24px 0 0; }
+.hyaw-visibility-process li { display:grid; grid-template-columns:48px minmax(0,1fr); gap:18px; padding:24px 0; border-top:1px solid #c9d3cf; }
+.hyaw-visibility-process li > span { color:#087b63; font-size:18px; font-weight:800; }
+.hyaw-visibility-process p { margin-bottom:0; }
+.hyaw-content-main .hyaw-visibility-note { margin-top:18px; color:#52645c; font-size:14px; }
+#visibility-process { scroll-margin-top:24px; }
+@media (max-width:800px) { .hyaw-visibility-grid { grid-template-columns:1fr; } }
+@media (max-width:650px) { .hyaw-visibility-actions { align-items:flex-start; flex-direction:column; } .hyaw-visibility-process li { grid-template-columns:32px minmax(0,1fr); gap:12px; } }
+@media (prefers-reduced-motion:reduce) { .hyaw-visibility-primary { transition:none; } }
