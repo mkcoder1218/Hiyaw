@@ -1,4 +1,17 @@
-export const articles = [
+export type InsightArticle = {
+  slug: string;
+  category: string;
+  title: string;
+  description: string;
+  answer: string;
+  services: readonly string[];
+  related: readonly string[];
+  sections: readonly (readonly [heading: string, paragraphs: readonly string[]])[];
+  checklist: readonly string[];
+  sources: readonly (readonly [label: string, href: string])[];
+};
+
+export const articles: readonly InsightArticle[] = [
   {
     "slug": "generative-engine-optimization-ethiopia",
     "category": "AI search",
@@ -434,4 +447,4 @@ export const articles = [
       ]
     ]
   }
-] as const;
+];
