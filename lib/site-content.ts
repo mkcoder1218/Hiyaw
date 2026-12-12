@@ -1,7 +1,7 @@
 export const company = {
   name: 'Hyaw Technologies',
   brand: 'Hyaw',
-  url: 'https://hyaw.tech',
+  url: 'https://www.hyaw.tech',
   email: 'hello@hyaw.tech',
   phone: '+251962459693',
   location: 'Addis Ababa, Ethiopia',
