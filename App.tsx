@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { TEAM } from './constants';
 import { serviceCatalog, company } from './lib/site-content';
+import { insightPreviews } from './lib/insight-preview';
 
 type ProcessStage = {
   number: string;
@@ -89,11 +90,6 @@ const processStages: ProcessStage[] = [
   },
 ];
 
-const insights = [
-  ['Product engineering', 'Why product architecture should start before the framework choice.'],
-  ['System design', 'How to build an internal platform that teams actually want to use.'],
-  ['Engineering craft', 'Shipping the last 10%: edge cases, performance and product feel.'],
-];
 
 const Arrow = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -509,17 +505,17 @@ function App() {
           <div className="section-head" data-reveal>
             <div>
               <div className="eyebrow">Notes from the work</div>
-              <h2 id="insights-heading">Thinking out loud.</h2>
+              <h2 id="insights-heading">Practical knowledge.</h2>
             </div>
-            <p>What we learn while designing, building and operating products.</p>
+            <p>Guides to digital visibility, AI search and technology decisions for Ethiopian businesses. <a className="hyaw-service-link" href="/insights/">View all guides <Arrow /></a></p>
           </div>
           <div className="insight-grid">
-            {insights.map(([category, title], index) => (
+            {insightPreviews.map(({ category, title, slug }, index) => (
               <article key={category} data-reveal>
                 <span>0{index + 1}</span>
                 <small>{category}</small>
                 <h3>{title}</h3>
-                <a href="#contact">Read note <Arrow /></a>
+                <a href={`/insights/${slug}/`}>Read guide <Arrow /></a>
               </article>
             ))}
           </div>
@@ -549,7 +545,7 @@ function App() {
           <a href="#insights">Insights</a>
           <a href="#contact">Contact</a>
         </div>
-        <div className="hyaw-footer-company"><p>Hyaw Technologies · Addis Ababa, Ethiopia</p><a href={`mailto:${company.email}`}>{company.email}</a><a href={`tel:${company.phone}`}>+251 962 459 693</a><a href="/services/">All services</a><a href="/industries/">Industries</a><a href="/about/">About Hyaw</a><a href="/faq/">FAQs</a></div>
+        <div className="hyaw-footer-company"><p>Hyaw Technologies · Addis Ababa, Ethiopia</p><a href={`mailto:${company.email}`}>{company.email}</a><a href={`tel:${company.phone}`}>+251 962 459 693</a><a href="/services/">All services</a><a href="/industries/">Industries</a><a href="/insights/">Knowledge center</a><a href="/about/">About Hyaw</a><a href="/faq/">FAQs</a></div>
       </footer>
     </div>
   );
