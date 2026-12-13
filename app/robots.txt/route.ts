@@ -1,4 +1,4 @@
-import { company } from '../../../lib/site-content';
+import { company } from '../../lib/site-content';
 
 export const dynamic = 'force-static';
 
