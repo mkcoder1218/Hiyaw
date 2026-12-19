@@ -23,7 +23,13 @@ export const metadata: Metadata = {
   title: { default: 'Hyaw Technologies | SEO, GEO & Software Development in Ethiopia', template: '%s | Hyaw Technologies' },
   description: company.description,
   robots: { index: true, follow: true },
-  icons: { icon: '/branding/hyaw-mark.png' },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', type: 'image/x-icon', sizes: '128x128' },
+      { url: '/branding/hyaw-mark.png', type: 'image/png', sizes: '128x128' },
+    ],
+    apple: [{ url: '/branding/hyaw-mark.png', sizes: '128x128', type: 'image/png' }],
+  },
 };
 export const viewport: Viewport = { themeColor: '#f3f0e8' };
 export default function RootLayout({ children }: { children: ReactNode }) {
