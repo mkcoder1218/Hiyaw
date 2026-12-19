@@ -1,5 +1,6 @@
 'use client';
 
+import GoogleFavorites from './app/google-favorites';
 import React, { useEffect, useMemo, useState } from 'react';
 import { TEAM } from './constants';
 import { serviceCatalog, company } from './lib/site-content';
@@ -552,6 +553,7 @@ function App() {
           <a href="#contact">Contact</a>
         </div>
         <div className="hyaw-footer-company"><p>Hyaw Technologies · Addis Ababa, Ethiopia</p>{company.emails.map(email => <a key={email} href={`mailto:${email}`}>{email}</a>)}{company.phones.map(phone => <a key={phone.number} href={`tel:${phone.number}`}>{phone.display}</a>)}<a href="/services/">All services</a><a href="/industries/">Industries</a><a href="/insights/">Knowledge center</a><a href="/about/">About Hyaw</a><a href="/faq/">FAQs</a></div>
+        <GoogleFavorites />
       </footer>
     </div>
   );

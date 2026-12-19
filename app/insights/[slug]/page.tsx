@@ -1,3 +1,4 @@
+import GoogleFavorites from '../../google-favorites';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ContentShell from '../../content-shell';
@@ -36,6 +37,7 @@ export default async function InsightPage({ params }: Props) {
       {article.sections.map(([heading, paragraphs], index) => <section key={heading} id={`section-${index+1}`}><h2>{heading}</h2>{paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</section>)}
       <section id="checklist" className="hyaw-guide-checklist"><h2>Practical checklist</h2><ul>{article.checklist.map(item => <li key={item}>{item}</li>)}</ul></section>
       <section id="references"><h2>References and further reading</h2><ul className="hyaw-guide-references">{article.sources.map(([label, href]) => <li key={href}><a href={href} rel="noopener noreferrer">{label}</a></li>)}</ul></section>
+      <GoogleFavorites />
     </article>
     <section><h2>Related guides</h2><div className="hyaw-content-grid">{related.map(item => <article className="hyaw-content-card" key={item.slug}><h3><a href={`/insights/${item.slug}/`}>{item.title}</a></h3><p>{item.description}</p></article>)}</div></section>
     <section><h2>Relevant Hyaw services</h2><div className="hyaw-content-grid">{services.map(item => <article className="hyaw-content-card" key={item.slug}><h3>{item.name}</h3><p>{item.summary}</p><a href={`/services/${item.parent}/${item.slug}/`}>Explore {item.name}</a></article>)}</div></section>
