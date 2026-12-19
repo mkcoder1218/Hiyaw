@@ -57,7 +57,8 @@ export async function proxy(request: NextRequest) {
       bulletListMarker: '-',
       codeBlockStyle: 'fenced',
     });
-    converter.remove(['head', 'script', 'style', 'noscript', 'nav', 'footer', 'iframe', 'button', 'form', 'svg']);
+    converter.remove(['head', 'script', 'style', 'noscript', 'nav', 'footer', 'iframe', 'button', 'form']);
+    converter.remove((node) => node.nodeName.toLowerCase() === 'svg');
     converter.addRule('absoluteLinks', {
       filter: (node) => node.nodeName === 'A' && !!node.getAttribute('href'),
       replacement: (content, node) => {
