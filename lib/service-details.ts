@@ -4,7 +4,7 @@ export const serviceDetails = [
     "slug": "seo-services",
     "name": "SEO Services",
     "title": "SEO Company & Search Engine Optimization in Ethiopia",
-    "summary": "Technical SEO, content optimization and search performance measurement for Ethiopian businesses.",
+    "summary": "SEO services in Addis Ababa and across Ethiopia: technical audits, commercial keyword research, content improvements and measurable organic search performance.",
     "intro": "When potential customers search for your services, your website needs accessible pages that answer their questions. Hyaw starts with an audit, maps commercial queries to relevant content and prioritizes improvements by impact.",
     "deliverables": [
       [
@@ -22,6 +22,14 @@ export const serviceDetails = [
       [
         "Measurement",
         "Track Search Console clicks, impressions, indexing and agreed conversion events."
+      ],
+      [
+        "Commercial keyword research",
+        "Map buyer searches to existing service pages; prioritize relevant impressions and positions using authorized Search Console data."
+      ],
+      [
+        "Authority and internal linking",
+        "Identify relevant editorial mentions and directory opportunities, and connect related guides to commercial pages with descriptive links."
       ]
     ],
     "audience": "Businesses with an existing website that want more relevant organic search traffic.",
@@ -37,6 +45,14 @@ export const serviceDetails = [
       [
         "How long does SEO take?",
         "Deployment can be quick, but recrawling, indexing and competitive rankings vary. Measure over comparable periods."
+      ],
+      [
+        "How do I choose an SEO company in Ethiopia?",
+        "Ask for an initial assessment, a clear implementation scope, access to performance data and evidence of relevant work. Avoid guaranteed rankings."
+      ],
+      [
+        "What does an SEO performance report include?",
+        "Compare relevant search queries, clicks, impressions and qualified enquiries over consistent periods. Separate branded, non-branded and known testing activity."
       ]
     ]
   },
@@ -45,7 +61,7 @@ export const serviceDetails = [
     "slug": "geo-services",
     "name": "Generative Engine Optimization (GEO)",
     "title": "GEO Services & AI Search Optimization in Ethiopia",
-    "summary": "Make company information clearer and easier to discover through AI-assisted research.",
+    "summary": "Generative engine optimization and AI search optimization services in Addis Ababa, Ethiopia, for ChatGPT, Gemini, Perplexity and other AI discovery tools.",
     "intro": "Hyaw helps businesses improve the availability, accuracy and clarity of evidence that AI search systems may retrieve. The work starts with a documented visibility baseline and focuses on company identity, service explanations and credible sources.",
     "deliverables": [
       [
@@ -63,6 +79,14 @@ export const serviceDetails = [
       [
         "Monitoring",
         "Repeat comparable query tests and report variation; one AI answer is not a stable ranking."
+      ],
+      [
+        "AI retrieval and content accessibility",
+        "Review public page responses, crawler permissions, structured data and readable content formats. Accessibility does not guarantee inclusion."
+      ],
+      [
+        "Independent source review",
+        "Identify inconsistent directory profiles, missing relevant references and opportunities to publish verifiable evidence."
       ]
     ],
     "audience": "Businesses seeking discovery through ChatGPT, Gemini, Perplexity, Copilot and other AI search tools.",
@@ -78,6 +102,14 @@ export const serviceDetails = [
       [
         "How is GEO measured?",
         "Use a documented query set and record mention rate, citations, answer accuracy and competitors, with dates and platform context."
+      ],
+      [
+        "How do I choose a GEO company in Ethiopia?",
+        "Look for a repeatable visibility baseline, dated query samples, citation checks, transparent implementation and realistic reporting rather than guaranteed AI recommendations."
+      ],
+      [
+        "Can GEO help an Addis Ababa business reach local buyers?",
+        "It can improve the clarity of location, service coverage and business evidence used in relevant searches. Results depend on the platform and query."
       ]
     ]
   },
@@ -127,7 +159,7 @@ export const serviceDetails = [
     "slug": "local-seo",
     "name": "Local SEO & Google Business Profile",
     "title": "Local SEO & Google Business Profile in Addis Ababa",
-    "summary": "Improve location-based discovery with accurate business listings and local website content.",
+    "summary": "Local SEO services in Addis Ababa and Ethiopia, including Google Business Profile optimization, listing consistency and local search measurement.",
     "intro": "Hyaw helps eligible businesses establish a consistent local presence. Real contact information, business categories, service areas and genuine customer feedback matter more than inventing locations or reviews.",
     "deliverables": [
       [
@@ -145,6 +177,14 @@ export const serviceDetails = [
       [
         "Reputation workflow",
         "Help teams request authentic feedback from real customers and respond appropriately."
+      ],
+      [
+        "Local search measurement",
+        "Establish a baseline using available Business Profile interactions, relevant local queries and qualified enquiries; compare over consistent periods."
+      ],
+      [
+        "Local content and competitor review",
+        "Compare relevant local search results and improve existing service pages with accurate location information and useful customer answers."
       ]
     ],
     "audience": "Companies with eligible customer-facing premises or genuine in-person service areas.",
@@ -160,6 +200,10 @@ export const serviceDetails = [
       [
         "Do you need a physical address?",
         "Use a real eligible location or appropriate service area; do not invent a storefront."
+      ],
+      [
+        "What does local SEO in Addis Ababa include?",
+        "A review of eligible Google Business Profile information, local website content, genuine business listings, customer feedback processes and available performance data."
       ]
     ]
   },
@@ -186,6 +230,14 @@ export const serviceDetails = [
       [
         "Action plan",
         "Distinguish immediate fixes, content improvements and longer-term credibility work."
+      ],
+      [
+        "Competitor gap analysis",
+        "Compare relevant competing service pages, public evidence, citations and search intent; distinguish observed facts from assumptions."
+      ],
+      [
+        "Measurement baseline",
+        "Record available search performance and dated AI query samples separately, noting limited data and known testing activity."
       ]
     ],
     "audience": "Companies planning a website upgrade, SEO program or GEO engagement.",
@@ -201,6 +253,10 @@ export const serviceDetails = [
       [
         "Does an audit include implementation?",
         "Implementation is scoped separately unless included in the agreement."
+      ],
+      [
+        "What should I prepare for an SEO and GEO audit?",
+        "Share your website, target customers, priority services and any authorized Search Console or Business Profile reports. Public checks can begin without account access."
       ]
     ]
   },
