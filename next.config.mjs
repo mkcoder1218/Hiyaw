@@ -15,6 +15,7 @@ const nextConfig = {
               '</api/openapi.json>; rel="service-desc"; type="application/json"',
               '</api/docs/>; rel="service-doc"; type="text/html"',
               '</api/company/>; rel="describedby"; type="application/json"',
+              '</llms.txt>; rel="alternate"; type="text/plain"',
             ].join(', '),
           },
         ],
