@@ -1,0 +1,238 @@
+{
+  "collectedOn": "2026-12-20",
+  "target": 50,
+  "notes": "Preliminary discovery only. Directory claims are not verified eligibility. No ranks. Regional recruitment remains outstanding. Hyaw excluded.",
+  "candidates": [
+    {
+      "name": "AFRO DIGITAL",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "Afrozeal Website Design & Development",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/ethiopia",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "Alpha IT Solution",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "Alpha Systems Technology",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "AspireX Software PLC",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "Atlantic IT Solutions",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "Creative web Ethiopia",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "Cynoox Technology PLC",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "Dallol Tech PLC",
+      "reportedCity": "Addis Ababa",
+      "source": "https://dalloltech.com/",
+      "website": "https://dalloltech.com/",
+      "status": "official-site-service-and-location-observed"
+    },
+    {
+      "name": "Dream Tech",
+      "reportedCity": "Addis Ababa",
+      "source": "https://dreamtech.et/",
+      "website": "https://dreamtech.et/",
+      "status": "official-site-service-and-location-observed"
+    },
+    {
+      "name": "Ella Tech Services PLC",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "Engocha Technologies",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "Epion Computer Solutions",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "ERP Solutions PLC",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "ETM Software",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "Haletawha",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "Hub Technologies",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "I Hope Solutions",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "Kabomatics Technology",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "MebreQ",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "Mock ICT Solutions",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "Msigana Technologies",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "Niyat Consultancy PLC",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "Oli System Development",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "Qemer Software Technology PLC",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "Resolution Studio",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/ethiopia",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "Riftronix Technologies",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "Sebez System Technology PLC",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "Tech5 Ethiopia IT Solution",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "Venas Technology",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/ethiopia",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "ZalaTech PLC",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "ZemenayTech Outsourcing PLC",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    },
+    {
+      "name": "ZeviralTech",
+      "reportedCity": "Addis Ababa",
+      "source": "https://techbehemoths.com/companies/software-development/addis-ababa",
+      "website": null,
+      "status": "candidate"
+    }
+  ]
+}
