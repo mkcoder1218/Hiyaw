@@ -508,7 +508,7 @@ function App() {
               <div className="eyebrow">Notes from the work</div>
               <h2 id="insights-heading">Practical knowledge.</h2>
             </div>
-            <p>Guides to digital visibility, AI search and technology decisions for Ethiopian businesses. <a className="hyaw-service-link" href="/insights/">View all guides <Arrow /></a></p>
+            <p>Guides to digital visibility, AI search and technology decisions for Ethiopian businesses. <a className="hyaw-service-link" href="/insights/">View all guides <Arrow /></a> · <a className="hyaw-service-link" href="/research/">Explore research <Arrow /></a></p>
           </div>
           <div className="insight-grid">
             {insightPreviews.map(({ category, title, slug }, index) => (
@@ -552,7 +552,7 @@ function App() {
           <a href="#insights">Insights</a>
           <a href="#contact">Contact</a>
         </div>
-        <div className="hyaw-footer-company"><p>Hyaw Technologies · Addis Ababa, Ethiopia</p>{company.emails.map(email => <a key={email} href={`mailto:${email}`}>{email}</a>)}{company.phones.map(phone => <a key={phone.number} href={`tel:${phone.number}`}>{phone.display}</a>)}<a href="/services/">All services</a><a href="/industries/">Industries</a><a href="/insights/">Knowledge center</a><a href="/about/">About Hyaw</a><a href="/faq/">FAQs</a></div>
+        <div className="hyaw-footer-company"><p>Hyaw Technologies · Addis Ababa, Ethiopia</p>{company.emails.map(email => <a key={email} href={`mailto:${email}`}>{email}</a>)}{company.phones.map(phone => <a key={phone.number} href={`tel:${phone.number}`}>{phone.display}</a>)}<a href="/services/">All services</a><a href="/industries/">Industries</a><a href="/insights/">Knowledge center</a><a href="/research/">Research</a><a href="/about/">About Hyaw</a><a href="/faq/">FAQs</a></div>
         <GoogleFavorites />
       </footer>
     </div>
