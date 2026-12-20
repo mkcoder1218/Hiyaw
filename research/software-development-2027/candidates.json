@@ -1,8 +1,19 @@
 {
   "collectedOn": "2026-12-20",
   "target": 50,
-  "notes": "Preliminary discovery only. Directory claims are not verified eligibility. No ranks. Regional recruitment remains outstanding. Hyaw excluded.",
+  "notes": "Preliminary discovery only. Official-site and company-profile claims are not independently verified eligibility. Regional bases, branches and teams are distinguished; no ranks. Hyaw excluded.",
   "candidates": [
+    {
+      "name": "Abronal Technologies",
+      "reportedCity": "Addis Ababa",
+      "source": "https://abronal.com/",
+      "website": "https://abronal.com/",
+      "status": "official-site-service-and-location-observed",
+      "regionalPresence": "office",
+      "regionalCities": [
+        "Hawassa"
+      ]
+    },
     {
       "name": "AFRO DIGITAL",
       "reportedCity": "Addis Ababa",
@@ -44,6 +55,28 @@
       "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
       "website": null,
       "status": "candidate"
+    },
+    {
+      "name": "BenaSoft Systems",
+      "reportedCity": "Hawassa",
+      "source": "https://benasoft.com/about",
+      "website": "https://benasoft.com/",
+      "status": "official-site-service-and-location-observed",
+      "regionalPresence": "base",
+      "regionalCities": [
+        "Hawassa"
+      ]
+    },
+    {
+      "name": "Bernos Technologies",
+      "reportedCity": "Bahir Dar",
+      "source": "https://bernos.et/about",
+      "website": "https://bernos.et/",
+      "status": "official-site-service-and-location-observed",
+      "regionalPresence": "base",
+      "regionalCities": [
+        "Bahir Dar"
+      ]
     },
     {
       "name": "Creative web Ethiopia",
@@ -109,11 +142,33 @@
       "status": "candidate"
     },
     {
+      "name": "Fejleszto Technology",
+      "reportedCity": "Bahir Dar",
+      "source": "https://et.linkedin.com/company/fejleszto-technology",
+      "website": "http://fejleszto-tech.com/",
+      "status": "company-profile-service-and-location-observed",
+      "regionalPresence": "profile",
+      "regionalCities": [
+        "Bahir Dar"
+      ]
+    },
+    {
       "name": "Haletawha",
       "reportedCity": "Addis Ababa",
       "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
       "website": null,
       "status": "candidate"
+    },
+    {
+      "name": "Hawi Software Solutions",
+      "reportedCity": "Adama",
+      "source": "https://www.hawisoftware.com/",
+      "website": "https://www.hawisoftware.com/",
+      "status": "official-site-service-and-location-observed",
+      "regionalPresence": "base",
+      "regionalCities": [
+        "Adama"
+      ]
     },
     {
       "name": "Hub Technologies",
@@ -130,6 +185,17 @@
       "status": "candidate"
     },
     {
+      "name": "Jimat Tech",
+      "reportedCity": "Adama",
+      "source": "https://www.jimat.tech/about.php",
+      "website": "https://jimat.tech/",
+      "status": "official-site-service-and-location-observed",
+      "regionalPresence": "base",
+      "regionalCities": [
+        "Adama"
+      ]
+    },
+    {
       "name": "Kabomatics Technology",
       "reportedCity": "Addis Ababa",
       "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
@@ -142,6 +208,26 @@
       "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
       "website": null,
       "status": "candidate"
+    },
+    {
+      "name": "Minab IT Solutions",
+      "reportedCity": "Addis Ababa",
+      "source": "https://www.minabtech.com/",
+      "website": "https://www.minabtech.com/",
+      "status": "official-site-service-and-location-observed",
+      "regionalPresence": "teams",
+      "regionalCities": [
+        "Hawassa",
+        "Mekelle",
+        "Adama",
+        "Dire Dawa",
+        "Debre Berhan",
+        "Bahir Dar",
+        "Bulbula",
+        "Bure",
+        "Yirgalem",
+        "Kombolcha"
+      ]
     },
     {
       "name": "Mock ICT Solutions",
@@ -172,6 +258,17 @@
       "status": "candidate"
     },
     {
+      "name": "Pixel Addis Solutions PLC",
+      "reportedCity": "Addis Ababa",
+      "source": "https://www.pixeladdis.com/about.html",
+      "website": "https://www.pixeladdis.com/",
+      "status": "official-site-service-and-location-observed",
+      "regionalPresence": "branch",
+      "regionalCities": [
+        "Bahir Dar"
+      ]
+    },
+    {
       "name": "Qemer Software Technology PLC",
       "reportedCity": "Addis Ababa",
       "source": "https://techbehemoths.com/companies/software-development/addis-ababa",
@@ -200,6 +297,17 @@
       "status": "candidate"
     },
     {
+      "name": "Sumuda Technology",
+      "reportedCity": "Hawassa",
+      "source": "https://sumudatechnology.com/",
+      "website": "https://sumudatechnology.com/",
+      "status": "official-site-service-and-location-observed",
+      "regionalPresence": "base",
+      "regionalCities": [
+        "Hawassa"
+      ]
+    },
+    {
       "name": "Tech5 Ethiopia IT Solution",
       "reportedCity": "Addis Ababa",
       "source": "https://techbehemoths.com/companies/custom-software-development/addis-ababa",
@@ -212,6 +320,17 @@
       "source": "https://techbehemoths.com/companies/custom-software-development/ethiopia",
       "website": null,
       "status": "candidate"
+    },
+    {
+      "name": "YAI Softwares",
+      "reportedCity": "Addis Ababa",
+      "source": "https://yaisoftwares.com/",
+      "website": "https://yaisoftwares.com/",
+      "status": "official-site-service-and-location-observed",
+      "regionalPresence": "branch",
+      "regionalCities": [
+        "Jimma"
+      ]
     },
     {
       "name": "ZalaTech PLC",
