@@ -17,9 +17,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Run mobile PageSpeed audits
+      - name: Install Lighthouse
+        run: npm install --global lighthouse@12.8.2
+      - name: Verify audit tools
+        run: |
+          google-chrome --version
+          lighthouse --version
+          node --check scripts/research-performance.mjs
+      - name: Run mobile Lighthouse audits
         env:
-          PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+          CHROME_PATH: /usr/bin/google-chrome
         run: node scripts/research-performance.mjs
       - name: Upload evidence
         if: always()
