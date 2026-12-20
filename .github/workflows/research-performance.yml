@@ -6,12 +6,13 @@ on:
     paths:
       - '.github/workflows/research-performance.yml'
       - 'scripts/research-performance.mjs'
+      - 'research/software-development-2027/candidates.json'
 permissions:
   contents: read
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

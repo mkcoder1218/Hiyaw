@@ -3,11 +3,12 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 const run = promisify(execFile);
 const { candidates } = JSON.parse(await readFile('research/software-development-2027/candidates.json', 'utf8'));
-const targets = candidates.filter(c => c.website && c.status === 'official-site-service-and-location-observed');
+const targets = candidates.filter(c => c.website && ['official-site-service-and-location-observed','company-profile-service-and-location-observed'].includes(c.status));
 const results = [];
 await mkdir('research-audit-output', { recursive: true });
 for (const c of targets) {
-  const row = { name: c.name, url: c.website, testedAt: new Date().toISOString(), strategy: 'mobile' };
+ for (let attempt = 1; attempt <= 3; attempt++) {
+  const row = { name: c.name, url: c.website, testedAt: new Date().toISOString(), strategy: 'mobile', attempt };
   try {
     const rawPath = 'research-audit-output/raw-' + results.length + '.json';
     await run('lighthouse', [c.website, '--output=json', '--output-path=' + rawPath, '--chrome-flags=--headless --disable-dev-shm-usage --no-sandbox', '--only-categories=performance,accessibility,best-practices,seo', '--quiet'], { timeout: 180000, maxBuffer: 4 * 1024 * 1024 });
@@ -19,11 +20,16 @@ for (const c of targets) {
   } catch (error) { Object.assign(row, { status: 'failed', error: String(error.message).slice(0, 1000) }); }
   results.push(row);
   console.log(JSON.stringify(row));
+ }
 }
 await writeFile('research-audit-output/results.json', JSON.stringify(results, null, 2));
-const columns = ['name','url','testedAt','strategy','status','performance','accessibility','best-practices','seo','lcpMs','cls','tbtMs','error'];
+const columns = ['attempt','name','url','testedAt','strategy','status','performance','accessibility','best-practices','seo','lcpMs','cls','tbtMs','error'];
 const csv = v => '"' + String(v ?? '').replaceAll('"','""') + '"';
 await writeFile('research-audit-output/results.csv', [columns.join(','), ...results.map(r => columns.map(k => csv(r[k])).join(','))].join('\n') + '\n');
-const completed = results.filter(r => r.status === 'completed').length;
-if (process.env.GITHUB_STEP_SUMMARY) await writeFile(process.env.GITHUB_STEP_SUMMARY, '## Mobile Lighthouse audit\n\nCompleted: ' + completed + '/' + targets.length + '\n\n| Company | Performance | Accessibility | SEO | Status |\n|---|---:|---:|---:|---|\n' + results.map(r => '| ' + [r.name,r.performance ?? '—',r.accessibility ?? '—',r.seo ?? '—',r.status].join(' | ') + ' |').join('\n') + '\n', {flag:'a'});
+const metrics = ['performance','accessibility','best-practices','seo','lcpMs','cls','tbtMs'];
+const median = values => { const a = values.filter(Number.isFinite).sort((a,b)=>a-b); return a.length ? (a[Math.floor((a.length-1)/2)] + a[Math.floor(a.length/2)])/2 : null; };
+const summaries = targets.map(c => { const rows = results.filter(r=>r.name===c.name && r.status==='completed'); return {name:c.name,url:c.website,successfulRuns:rows.length,attemptedRuns:3,status:rows.length===3?'completed':rows.length?'partial':'failed',...Object.fromEntries(metrics.map(k=>[k,median(rows.map(r=>r[k]))]))}; });
+await writeFile('research-audit-output/medians.json', JSON.stringify(summaries,null,2));
+const completed = summaries.filter(r => r.successfulRuns===3).length;
+if (process.env.GITHUB_STEP_SUMMARY) await writeFile(process.env.GITHUB_STEP_SUMMARY, '## Mobile Lighthouse audit\n\nThree successful runs: ' + completed + '/' + targets.length + '\n\n| Company | Performance | Accessibility | SEO | Status |\n|---|---:|---:|---:|---|\n' + summaries.map(r => '| ' + [r.name,r.performance ?? '—',r.accessibility ?? '—',r.seo ?? '—',r.status].join(' | ') + ' |').join('\n') + '\n', {flag:'a'});
 if (!targets.length || completed !== targets.length) process.exitCode = 1;
