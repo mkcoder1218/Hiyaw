@@ -1,0 +1,90 @@
+{
+  "observedOn": "2026-12-20",
+  "notes": "Preliminary public evidence. No ranking scores assigned; own products distinguished from client deliveries. Unverified does not mean false.",
+  "projects": [
+    {
+      "company": "Minab IT Solutions",
+      "project": "HaHuJobs",
+      "status": "externally-corroborated-ownership",
+      "sources": [
+        "https://cv.hahu.jobs/",
+        "https://invest-for-jobs.com/assets/media/dateien/20250512_InvestforJobs_Brochure_GBSRoadshow.pdf#page=9",
+        "https://www.wearetech.africa/en/fils-uk/tech-stars/kaleab-m-tesema-expands-ethiopia-s-employment-marketplace-with-hahujobs"
+      ],
+      "note": "Ownership and operation corroborated; not independent client delivery."
+    },
+    {
+      "company": "BenaSoft Systems",
+      "project": "Doctor Streak",
+      "status": "publisher-confirmed",
+      "sources": [
+        "https://play.google.com/store/apps/details?id=com.benasoft.doctorstreak"
+      ],
+      "note": "Own product; publisher identity is not proof of authorship of all code."
+    },
+    {
+      "company": "Dream Tech",
+      "project": "Damay Eqube",
+      "status": "product-existence-confirmed",
+      "sources": [
+        "https://play.google.com/store/apps/details?id=com.digitalequb.damayeqube",
+        "https://dreamtech.et/projects"
+      ],
+      "note": "Publisher is Damay Eqube; development attribution unconfirmed."
+    },
+    {
+      "company": "Dream Tech",
+      "project": "Peace Ride",
+      "status": "provider-reported",
+      "sources": [
+        "https://dreamtech.et/projects"
+      ],
+      "note": "Independent attribution not established."
+    },
+    {
+      "company": "Dream Tech",
+      "project": "Enova Mart",
+      "status": "provider-reported",
+      "sources": [
+        "https://dreamtech.et/projects"
+      ],
+      "note": "Independent attribution not established."
+    },
+    {
+      "company": "Minab IT Solutions",
+      "project": "Fanos LMS",
+      "status": "provider-reported",
+      "sources": [
+        "https://www.minabtech.com/project"
+      ],
+      "note": "Independent attribution not established."
+    },
+    {
+      "company": "Minab IT Solutions",
+      "project": "Zeleman Academy",
+      "status": "provider-reported",
+      "sources": [
+        "https://www.minabtech.com/project"
+      ],
+      "note": "Independent attribution not established."
+    },
+    {
+      "company": "BenaSoft Systems",
+      "project": "Hospida EMR",
+      "status": "provider-reported",
+      "sources": [
+        "https://benasoft.com/products/hospida-emr"
+      ],
+      "note": "Independent client deployment not established."
+    },
+    {
+      "company": "BenaSoft Systems",
+      "project": "MaleNet SIS",
+      "status": "provider-reported",
+      "sources": [
+        "https://benasoft.com/products/malenet-sis"
+      ],
+      "note": "Independent client deployment not established."
+    }
+  ]
+}
