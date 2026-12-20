@@ -2,7 +2,7 @@ import App from '../App';
 import { company } from '../lib/site-content';
 import { pageMetadata, jsonLd } from '../lib/seo';
 
-export const metadata = pageMetadata('SEO, GEO & Software Development in Ethiopia', company.description, '/');
+export const metadata = pageMetadata('Software Development, Digital Growth, AI & IT Services in Ethiopia', company.description, '/');
 export default function HomePage() {
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({

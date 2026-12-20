@@ -476,7 +476,7 @@ function App() {
             <div className="founders-title">
               <div className="eyebrow">Built by builders</div>
               <h2>SMALL TEAM.</h2>
-              <p>Hyaw is an Ethiopian technology and digital growth company based in Addis Ababa, focused on measurable visibility, reliable software and practical business automation.</p>
+              <p>Hyaw is an Ethiopian technology and digital growth company based in Addis Ababa, focused on reliable software, practical business automation, managed technology and measurable digital growth.</p>
             </div>
 
             <article className="founder founder--biruk">
@@ -508,7 +508,7 @@ function App() {
               <div className="eyebrow">Notes from the work</div>
               <h2 id="insights-heading">Practical knowledge.</h2>
             </div>
-            <p>Guides to digital visibility, AI search and technology decisions for Ethiopian businesses. <a className="hyaw-service-link" href="/insights/">View all guides <Arrow /></a> · <a className="hyaw-service-link" href="/research/">Explore research <Arrow /></a></p>
+            <p>Guides to software development, business automation, infrastructure and digital visibility for Ethiopian businesses. <a className="hyaw-service-link" href="/insights/">View all guides <Arrow /></a> · <a className="hyaw-service-link" href="/research/">Explore research <Arrow /></a></p>
           </div>
           <div className="insight-grid">
             {insightPreviews.map(({ category, title, slug }, index) => (

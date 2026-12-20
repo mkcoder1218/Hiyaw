@@ -5,6 +5,63 @@ import { jsonLd, pageMetadata } from '../../../lib/seo';
 import { serviceDetails } from '../../../lib/service-details';
 import { insightPreviews } from '../../../lib/insight-preview';
 
+const commercialOffers: Record<string, { problem: string; offers: string[][]; metrics: string }> = {
+  "software-development": {
+    "problem": "Disconnected spreadsheets, outdated websites and manual operations limit growth.",
+    "offers": [
+      [
+        "Corporate website",
+        "Responsive website, content structure, contact journeys and launch validation."
+      ],
+      [
+        "Custom software and ERP",
+        "Scoped modules, permissions, reporting, integrations and deployment."
+      ],
+      [
+        "Mobile application",
+        "Product discovery, mobile workflows, backend integration and release testing."
+      ]
+    ],
+    "metrics": "Agreed acceptance tests, successful user workflows, performance and handover readiness."
+  },
+  "business-automation-ai": {
+    "problem": "Repeated data entry, manual approvals and fragmented reporting consume staff time.",
+    "offers": [
+      [
+        "Workflow assessment",
+        "Map tasks, estimate current effort and identify suitable automation."
+      ],
+      [
+        "Business process implementation",
+        "Connect systems, automate approvals and reporting, and test failure handling."
+      ],
+      [
+        "AI assistant pilot",
+        "Define a bounded use case, authorized data access, human review and evaluation."
+      ]
+    ],
+    "metrics": "Time per task, error rate, manual handoffs and agreed quality checks before and after rollout."
+  },
+  "managed-technology": {
+    "problem": "Unplanned downtime, outdated dependencies and unclear support ownership create operational risk.",
+    "offers": [
+      [
+        "Infrastructure assessment",
+        "Review hosting, deployment, monitoring and backup arrangements with authorized access."
+      ],
+      [
+        "Deployment and reliability project",
+        "Configure agreed environments, monitoring and recovery procedures."
+      ],
+      [
+        "Recurring technical care",
+        "Defined maintenance, support hours, backup checks and reporting under an agreed service contract."
+      ]
+    ],
+    "metrics": "Agreed availability indicators, incident response, backup restoration checks and maintenance completion."
+  }
+};
+
 const visibilitySlug = 'digital-visibility-growth';
 const visibilityMethods = [
   { name: 'SEO', title: 'Get found on Google', description: 'Make the right service pages crawlable, relevant and useful for customers actively searching for your business.', example: 'Website development company in Addis Ababa' },
@@ -39,13 +96,16 @@ export default async function ServicePage({ params }: Props) {
   const service = serviceCatalog.find(item => item.slug === slug);
   if (!service) notFound();
   const isVisibility = slug === visibilitySlug;
+  const commercial = commercialOffers[slug];
+  const inquiry = `mailto:${company.email}?subject=${encodeURIComponent(service.name + ' inquiry')}&body=${encodeURIComponent('Hello Hyaw,\n\nBusiness name:\nCurrent challenge:\nDesired outcome:\nTimeline:\nBudget range (optional):\n')}`;
   const url = company.url + '/services/' + slug + '/';
   const schema = { '@context': 'https://schema.org', '@type': 'Service', '@id': url + '#service', name: service.name, serviceType: isVisibility ? ['Search Engine Optimization (SEO)', 'Generative Engine Optimization (GEO)', 'Answer Engine Optimization (AEO)', 'Local SEO', 'SEO and AI visibility audits'] : service.name, description: service.summary, url, provider: { '@id': company.url + '/#organization' }, areaServed: { '@type': 'Country', name: 'Ethiopia' } };
   const breadcrumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: company.url + '/' }, { '@type': 'ListItem', position: 2, name: 'Services', item: company.url + '/services/' }, { '@type': 'ListItem', position: 3, name: service.name, item: url }] };
   return <ContentShell>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd([schema, breadcrumbs]) }} />
-    <div className="hyaw-content-intro"><a className="hyaw-inline-link" href="/services/">All services</a><h1>{service.title}</h1><p>{service.intro}</p>{isVisibility && <div className="hyaw-visibility-actions"><a className="hyaw-visibility-primary" href={auditHref}>Request a visibility audit</a><a className="hyaw-inline-link" href="#visibility-process">See our approach</a></div>}</div>
+    <div className="hyaw-content-intro"><a className="hyaw-inline-link" href="/services/">All services</a><h1>{service.title}</h1><p>{service.intro}</p>{commercial && <div className="hyaw-visibility-actions"><a className="hyaw-visibility-primary" href={inquiry}>Discuss your requirements</a><a className="hyaw-inline-link" href="#engagement-options">Explore engagement options</a></div>}{isVisibility && <div className="hyaw-visibility-actions"><a className="hyaw-visibility-primary" href={auditHref}>Request a visibility audit</a><a className="hyaw-inline-link" href="#visibility-process">See our approach</a></div>}</div>
     {isVisibility && <section aria-labelledby="visibility-methods"><div className="hyaw-kicker">Three complementary disciplines</div><h2 id="visibility-methods">Get found on Google and AI search</h2><div className="hyaw-visibility-grid">{visibilityMethods.map(method => <article className="hyaw-content-card hyaw-visibility-method" key={method.name}><span className="hyaw-visibility-label">{method.name}</span><h3>{method.title}</h3><p>{method.description}</p><div className="hyaw-visibility-example"><small>Example customer query</small><p>{method.example}</p></div></article>)}</div></section>}
+    {commercial && <section id="engagement-options"><h2>Business challenges and engagement options</h2><p>{commercial.problem}</p><div className="hyaw-content-grid">{commercial.offers.map(([name, description]) => <article className="hyaw-content-card" key={name}><h3>{name}</h3><p>{description}</p></article>)}</div><p>Pricing is quoted after discovery, based on scope, integrations, delivery requirements and ongoing support. No fixed price or service-level commitment is implied before agreement.</p><h3>How we measure delivery</h3><p>{commercial.metrics}</p><a className="hyaw-inline-link" href={inquiry}>Request a scoped proposal</a></section>}
     <section><h2>Specialized services</h2><div className="hyaw-content-grid">{serviceDetails.filter(item => item.parent === slug).map(item => <article className="hyaw-content-card" key={item.slug}><h3>{item.name}</h3><p>{item.summary}</p><a href={`/services/${slug}/${item.slug}/`}>Explore {item.name}</a></article>)}</div></section>
     <section><h2>What we deliver</h2><div className="hyaw-content-grid">{service.deliverables.map(([name, description]) => <article className="hyaw-content-card" key={name}><h3>{name}</h3><p>{description}</p></article>)}</div></section>
     {isVisibility && <>
