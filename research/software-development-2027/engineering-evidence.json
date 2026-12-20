@@ -1,0 +1,181 @@
+{
+  "observedOn": "2026-12-20",
+  "method": "Provider-controlled sources only; categories are advertised, not independently validated. Missing categories are unknown. Project leads are not verified deliveries. No scores assigned.",
+  "companies": [
+    {
+      "name": "BenaSoft Systems",
+      "source": "https://benasoft.com/about",
+      "reportedBase": "Addis Ababa",
+      "advertisedCapabilities": [
+        "web",
+        "mobile",
+        "enterprise",
+        "integration",
+        "maintenance"
+      ],
+      "projectLeads": [
+        "Hospida EMR",
+        "MaleNet SIS"
+      ],
+      "independentlyVerifiedProjects": [],
+      "status": "provider-content-observed",
+      "note": "Official about page contradicts earlier Hawassa base; resolve before geographic scoring."
+    },
+    {
+      "name": "Dream Tech",
+      "source": "https://dreamtech.et/",
+      "reportedBase": "Addis Ababa",
+      "advertisedCapabilities": [
+        "web",
+        "mobile",
+        "enterprise",
+        "integration"
+      ],
+      "projectLeads": [
+        "Peace Ride",
+        "Enova Mart",
+        "Damay Equb"
+      ],
+      "independentlyVerifiedProjects": [],
+      "status": "provider-content-observed",
+      "note": null
+    },
+    {
+      "name": "Jimat Tech",
+      "source": "https://jimat.tech/",
+      "reportedBase": "Adama",
+      "advertisedCapabilities": [
+        "web",
+        "enterprise",
+        "integration",
+        "maintenance"
+      ],
+      "projectLeads": [
+        "Filagot Hotel",
+        "J Resort",
+        "Naflet ERP"
+      ],
+      "independentlyVerifiedProjects": [],
+      "status": "provider-content-observed",
+      "note": null
+    },
+    {
+      "name": "Sumuda Technology",
+      "source": "https://sumudatechnology.com/",
+      "reportedBase": "Hawassa",
+      "advertisedCapabilities": [
+        "web",
+        "enterprise",
+        "maintenance"
+      ],
+      "projectLeads": [
+        "Marken Trading",
+        "Sidama Dona Cooperative Union",
+        "NewTechno Academy"
+      ],
+      "independentlyVerifiedProjects": [],
+      "status": "provider-content-observed",
+      "note": null
+    },
+    {
+      "name": "Dallol Tech PLC",
+      "source": "https://dalloltech.com/",
+      "reportedBase": null,
+      "advertisedCapabilities": [],
+      "projectLeads": [],
+      "independentlyVerifiedProjects": [],
+      "status": "insufficient-evidence",
+      "note": "Retrieval failed"
+    },
+    {
+      "name": "Bernos Technologies",
+      "source": "https://bernos.et/about",
+      "reportedBase": "Bahir Dar",
+      "advertisedCapabilities": [
+        "maintenance"
+      ],
+      "projectLeads": [],
+      "independentlyVerifiedProjects": [],
+      "status": "provider-content-observed",
+      "note": "General software engineering advertised; specific categories pending."
+    },
+    {
+      "name": "Hawi Software Solutions",
+      "source": "https://www.hawisoftware.com/",
+      "reportedBase": null,
+      "advertisedCapabilities": [],
+      "projectLeads": [],
+      "independentlyVerifiedProjects": [],
+      "status": "insufficient-evidence",
+      "note": "Title only; custom software advertised"
+    },
+    {
+      "name": "YAI Softwares",
+      "source": "https://yaisoftwares.com/",
+      "reportedBase": null,
+      "advertisedCapabilities": [],
+      "projectLeads": [],
+      "independentlyVerifiedProjects": [],
+      "status": "insufficient-evidence",
+      "note": "Title only; ERP and e-commerce advertised"
+    },
+    {
+      "name": "Pixel Addis Solutions PLC",
+      "source": "https://www.pixeladdis.com/about.html",
+      "reportedBase": "Addis Ababa",
+      "advertisedCapabilities": [
+        "enterprise",
+        "maintenance"
+      ],
+      "projectLeads": [],
+      "independentlyVerifiedProjects": [],
+      "status": "provider-content-observed",
+      "note": "Named client logos do not establish specific projects: E-Gafat Mining, Abay Construction."
+    },
+    {
+      "name": "Abronal Technologies",
+      "source": "https://abronal.com/",
+      "reportedBase": "Addis Ababa",
+      "advertisedCapabilities": [
+        "enterprise",
+        "maintenance"
+      ],
+      "projectLeads": [
+        "Feya General Hospital partnership",
+        "Infolink University College testimonial"
+      ],
+      "independentlyVerifiedProjects": [],
+      "status": "provider-content-observed",
+      "note": null
+    },
+    {
+      "name": "Minab IT Solutions",
+      "source": "https://www.minabtech.com/",
+      "reportedBase": "Addis Ababa",
+      "advertisedCapabilities": [
+        "web",
+        "mobile",
+        "enterprise",
+        "integration"
+      ],
+      "projectLeads": [
+        "HaHuJobs",
+        "Fanos LMS",
+        "Zeleman Academy"
+      ],
+      "independentlyVerifiedProjects": [],
+      "status": "provider-content-observed",
+      "note": "Source crawl approximately four months old."
+    },
+    {
+      "name": "Fejleszto Technology",
+      "source": "https://et.linkedin.com/company/fejleszto-technology",
+      "reportedBase": null,
+      "advertisedCapabilities": [],
+      "projectLeads": [],
+      "independentlyVerifiedProjects": [],
+      "status": "insufficient-evidence",
+      "note": "Retrieval failed"
+    }
+  ]
+}
